@@ -1,0 +1,4 @@
+Starting DB Check from Backend folder...
+Tables found successfully
+Payments Schema: [{"Field":"id","Type":"int","Null":"NO","Key":"PRI","Default":null,"Extra":"auto_increment"},{"Field":"booking_id","Type":"int","Null":"NO","Key":"MUL","Default":null,"Extra":""},{"Field":"amount","Type":"decimal(12,2)","Null":"NO","Key":"","Default":null,"Extra":""},{"Field":"status","Type":"varchar(50)","Null":"YES","Key":"","Default":"success","Extra":""},{"Field":"payment_method","Type":"varchar(50)","Null":"YES","Key":"","Default":"card","Extra":""},{"Field":"created_at","Type":"timestamp","Null":"NO","Key":"","Default":"CURRENT_TIMESTAMP","Extra":"DEFAULT_GENERATED"}]
+Timeout reached. Closing.
