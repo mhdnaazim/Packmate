@@ -1,6 +1,8 @@
 import axios from 'axios';
 
-const API_BASE = 'http://localhost:8081';
+const API_BASE = window.location.hostname === 'localhost' 
+  ? 'http://localhost:8081' 
+  : 'https://packmate-backend-krwh.onrender.com';
 
 export const api = axios.create({
   baseURL: API_BASE,

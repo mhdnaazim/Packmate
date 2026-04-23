@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Box, Typography, Paper, TextField, Button, Alert } from '@mui/material';
-import axios from 'axios';
-import { setStoredAdmin } from '../api/axios';
+import api, { setStoredAdmin } from '../api/axios';
 import { adminTheme } from './adminTheme';
 
 const AdminLogin = () => {
@@ -17,7 +16,7 @@ const AdminLogin = () => {
     setError('');
     setLoading(true);
     try {
-      const res = await axios.post('http://localhost:8081/api/auth/adminLogin', { email, password });
+      const res = await api.post('/api/auth/adminLogin', { email, password });
       if (res.data.admin) {
         setStoredAdmin(res.data.admin);
         navigate('/admin/dashboard');

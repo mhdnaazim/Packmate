@@ -2,8 +2,7 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Mail, Lock, Eye, EyeOff, LogIn, Loader2, AlertCircle } from "lucide-react";
 import "./Login.css";
-import axios from "axios";
-import { setStoredUser, setStoredAdmin, setStoredCompany } from "../api/axios";
+import api, { setStoredUser, setStoredAdmin, setStoredCompany } from "../api/axios";
 
 const Login = () => {
   const [formData, setFormData] = useState({
@@ -28,7 +27,7 @@ const Login = () => {
     setIsLoading(true);
 
     try {
-      const response = await axios.post("http://localhost:8081/api/auth/login", {
+      const response = await api.post("/api/auth/login", {
         email: (formData.email || '').trim(),
         password: formData.password || ''
       });

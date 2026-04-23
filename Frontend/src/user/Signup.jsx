@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { User, Mail, Phone, Lock, Eye, EyeOff, ArrowRight, Loader2, AlertCircle } from "lucide-react";
 import "./Signup.css";
-import axios from 'axios';
+import api from "../api/axios";
 import { validateEmail, validatePhone, validatePassword, normalizePhone, PHONE_MAX_DIGITS } from "../utils/validation";
 
 const Signup = () => {
@@ -55,7 +55,7 @@ const Signup = () => {
     if (!validateForm()) return;
     setIsLoading(true);
     try {
-      await axios.post("http://localhost:8081/api/add/addUser", {
+      await api.post("/api/add/addUser", {
         name: formData.name.trim(),
         email: (formData.email || '').trim(),
         mobile: formData.mobile,

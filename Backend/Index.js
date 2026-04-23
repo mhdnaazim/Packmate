@@ -1,5 +1,7 @@
 import express from 'express';
 import cors from 'cors';
+import dotenv from 'dotenv';
+dotenv.config();
 import path from 'path';
 import { fileURLToPath } from 'url';
 import addRoutes from './routes/addRoute.js';
@@ -7,6 +9,14 @@ import authRoutes from './routes/authRoutes.js';
 import packmateRoutes from './routes/packmate/index.js';
 import adminRoutes from './routes/adminRoute.js';
 import db from './config/db.js';
+db.getConnection((err, conn) => {
+  if (err) {
+    console.error("❌ DB Error:", err);
+  } else {
+    console.log("✅ DB Connected");
+    conn.release();
+  }
+});
 
 // Suppress any request logging so terminal only shows "Server is running"
 const _log = console.log;
@@ -36,7 +46,10 @@ app.use((req, res, next) => {
 });
 
 app.use(cors({
-  origin: ['http://localhost:5173'],
+  origin: [
+    'http://localhost:5173',
+    'https://packmate-dhp9.onrender.com'
+  ],
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
   credentials: true,
 }));
@@ -56,7 +69,8 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: err.message || 'Internal server error' });
 });
 
-app.listen(8081, () => {
+const PORT = process.env.PORT || 8081;
+app.listen(PORT, () => {
   const createNotificationsTable = `CREATE TABLE IF NOT EXISTS user_notifications (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
